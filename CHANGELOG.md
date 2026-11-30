@@ -110,6 +110,9 @@ solve-branch and release/0.2.0 worktrees until they are registered). PanoramaSti
 - `LevelBisection` reads its stop bound from Core's public `stop_tolerance(stops, hi - lo)`, the one owner of the rule.
 
 ### Changed
+- The panorama record writes and reads its camera body with VisualGeometryToolkitIO's pixel frame leading,
+  `camera_json(frame, camera; length_unit)` and `camera_from_json(BoundedCamera, frame, body; length_unit)` (IO 0.12, a
+  type argument leads). The record is unchanged.
 
 - The published `vgio/panorama/v2.0` schema is regenerated from its validator: a record's fit `rms` is a number or null
   (VisualGeometryToolkitIO's FitResult record writes a NaN rms as null), and its description says so.

@@ -143,7 +143,7 @@ function save_panorama(path::AbstractString, camera::VgtkCore.BoundedCamera, rot
                        vignetting::Union{Nothing, VrtkCore.AbstractVignetting}, gains::Union{Nothing, AbstractMatrix{<:Real}},
                        fit::Union{Nothing, VgtkCore.FitResult} = nothing; length_unit = VgtkCore.mm, provenance::NamedTuple = (;))
     s = VgtkIO.VgioStyle(; length_unit)
-    body = merge((camera = VgtkIO.camera_json(camera, VgtkIO.pixel_frame(s); length_unit), rotations = JSON.lower(s, rotations)),
+    body = merge((camera = VgtkIO.camera_json(VgtkIO.pixel_frame(s), camera; length_unit), rotations = JSON.lower(s, rotations)),
                  vignetting === nothing ? (;) : (vignetting = JSON.lower(s, vignetting),),
                  _gains_json(gains), fit === nothing ? (;) : (fit = JSON.lower(s, fit),))
     VgtkIO.with_caller(@__MODULE__) do
@@ -176,7 +176,7 @@ function load_panorama(path::AbstractString)
     d = VgtkIO.read_kind(path, PANORAMA_KIND)
     s = VgtkIO.VgioStyle(d)
     return (
-        camera = VgtkIO.camera_from_json(VgtkCore.BoundedCamera, d.camera, VgtkIO.pixel_frame(s); length_unit = VgtkIO.length_unit(s)),
+        camera = VgtkIO.camera_from_json(VgtkCore.BoundedCamera, VgtkIO.pixel_frame(s), d.camera; length_unit = VgtkIO.length_unit(s)),
         rotations = JSON.lift(s, VgtkCore.Trajectory, d.rotations::VgtkIO.Record),
         vignetting = haskey(d, :vignetting) ? JSON.lift(s, VrtkCore.AbstractVignetting, d.vignetting::VgtkIO.Record) : nothing,
         gains = _gains_from_json(get(d, :gains, nothing)),
