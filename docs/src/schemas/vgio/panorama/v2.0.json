@@ -755,7 +755,14 @@
                     "type": "integer"
                 },
                 "rms": {
-                    "type": "number"
+                    "anyOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "number"
+                        }
+                    ]
                 },
                 "n": {
                     "type": "integer"
@@ -769,7 +776,7 @@
                 "n"
             ],
             "additionalProperties": false,
-            "description": "iterations, rms and n are ≥ 0",
+            "description": "iterations, rms and n are ≥ 0; rms is null when the fit reports none (NaN)",
             "allOf": [
                 {
                     "properties": {

@@ -105,6 +105,8 @@ solve-branch and release/0.2.0 worktrees until they are registered). PanoramaSti
 
 ### Changed
 
+- The published `vgio/panorama/v2.0` schema is regenerated from its validator: a record's fit `rms` is a number or null
+  (VisualGeometryToolkitIO's FitResult record writes a NaN rms as null), and its description says so.
 - The pairs are `Ransac` on each pair's `RotationProblem` (`config = RansacConfig(; max_trials, min_trials)`, `rng` the
   pair's stream), the averaging `FilteredRotationAveraging` and `RotationAveraging`, the bundle's scale `PooledScale`, the
   grid lens's forward spline `CameraRegression`; the panorama record's `fit` goes through VisualGeometryToolkitIO's style
