@@ -20,6 +20,10 @@ solve-branch and release/0.2.0 worktrees until they are registered). PanoramaSti
 
 ### Breaking (retired names, each with its replacement)
 
+- A configuration's class is named by its problem type (VisualGeometryToolkitEstimation 0.13, the owner's ruling of
+  2026-11-30): the rotation bundle's default strategy is read for `RotationBundleProblem`; the example's strategies for
+  `AbsoluteRotations`, `RotationBundleProblem` and `RotationProblem`. No value moves.
+
 - American in identifiers (owner decision 11): the example's config key `sensor_characterisation` (`[decode]`,
   `[registration]`) → `sensor_characterization`, the provenance and cache key `sensor_characterisation_sha256` →
   `sensor_characterization_sha256` (`decode_sensor_characterization_sha256`), the detector settings' field and the locals

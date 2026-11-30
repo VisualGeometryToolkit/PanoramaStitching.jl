@@ -365,14 +365,14 @@ RotationBundleProblem(tracks::AbstractVector; fixed::Tuple{Vararg{Symbol}} = (),
 # VisualGeometryToolkitEstimation's configuration of record (its configs/default.toml, read through its version converter):
 # a strategy default the bundles share with Estimation is looked up there, never restated here.
 const _ESTIMATION_DEFAULTS = VgtkCore.parse_defaults(VgtkEstimation.default_config_path(); versions = VgtkEstimation.ESTIMATION_CONFIG_VERSIONS)
-_estimation_strategy(table::AbstractString, key::AbstractString, class::Symbol) =
+_estimation_strategy(table::AbstractString, key::AbstractString, class::Type) =
     VgtkEstimation.optimization_strategy_from_toml(VgtkCore.toml_default(_ESTIMATION_DEFAULTS, table, key);
                                                    class, section = "$table.$key")
 
 # The default strategy of the rotation bundle (`ClassDefault()`): Estimation's pixel bundle's, [camera_poses_problem]
 # `optimization_strategy` (Triggs{Welsch} stating no efficiency constant: its width is Core's efficiency constant for a 2-D
 # residual, a pixel reprojection error, times the caller's `scale`).
-const _DEFAULT_BUNDLE_STRATEGY = _estimation_strategy("camera_poses_problem", "optimization_strategy", :camera_poses_problem)
+const _DEFAULT_BUNDLE_STRATEGY = _estimation_strategy("camera_poses_problem", "optimization_strategy", RotationBundleProblem)
 VgtkCore.default_optimization_strategy(::RotationBundleProblem) = _DEFAULT_BUNDLE_STRATEGY
 
 # The block contract (Core's `block_structure`, `fixed_variables` and `block_result`): the bundle stated once at the guess —
