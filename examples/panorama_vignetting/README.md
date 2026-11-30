@@ -106,7 +106,7 @@ Under `$VGTK_DATA_ROOT`:
    are refused by name when a config is read. A grid lens is read
    as a `SplineLens` camera and projects through its forward spline, fitted over its imaged region. The rotations are
    kept in the registration's product (`registration/<key>/registration.jld2`), keyed by the registration settings, the inputs, the RAW files' and the lens's content and the verified pairs' output, with the bundle's
-   outcome (`converged`, `not_run` or another retcode) and its count of observations dropped at its start (a start prediction
+   termination record (its `FitResult`, through VisualGeometryToolkitIO's codec: a `ReturnCode` and a `StopRule`; a bundle given `max_iter = 0` runs no solve: no iteration, stop rule `IterationCap`) and its count of observations dropped at its start (a start prediction
    off the camera model's valid domain: such an observation is left out, the rest solved); `summary.md` states it.
 3. **Fit the vignetting** (`VignettingSelfCalibration`, PanoramaStitching). Every pixel of every frame inside the domain (the camera's
    imaged region — the sensor ∩ its lens coverage ∩ its model's valid domain — less a rim margin at the coverage's edge; positive; its direction saturated in no frame, each frame's mask dilated by
