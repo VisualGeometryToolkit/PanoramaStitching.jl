@@ -31,8 +31,7 @@ function autocalibration_check(config_path = joinpath(@__DIR__, "autocalibration
     tracks = [[Int(o[1]) => SVector{2, Float64}(o[2]...) for o in t] for t in fx["tracks"]]
     rotations = Dict(k => SMatrix{3, 3, Float64, 9}(reshape(Float64.(v), 3, 3)) for (k, v) in enumerate(fx["rotations"]))
     b = cfg["bundle"]
-    strategy = VgtkEstimation.optimization_strategy_from_toml(b["optimization_strategy"]; class = RotationBundleProblem,
-                                                              section = "bundle.optimization_strategy")
+    strategy = VgtkEstimation.optimization_strategy_from_toml(RotationBundleProblem, b["optimization_strategy"]; section = "bundle.optimization_strategy")
     lm = VgtkCore.LevenbergMarquardt(; optimization_strategy = strategy)
     stops = VgtkCore.LmStops(; max_iter = b["max_iter"], ftol = b["ftol"], xtol = b["xtol"])
     problem = RotationBundleProblem(tracks; fixed = Tuple(Symbol.(b["fixed"])))

@@ -366,8 +366,7 @@ RotationBundleProblem(tracks::AbstractVector; fixed::Tuple{Vararg{Symbol}} = (),
 # a strategy default the bundles share with Estimation is looked up there, never restated here.
 const _ESTIMATION_DEFAULTS = VgtkCore.parse_defaults(VgtkEstimation.default_config_path(); versions = VgtkEstimation.ESTIMATION_CONFIG_VERSIONS)
 _estimation_strategy(table::AbstractString, key::AbstractString, class::Type) =
-    VgtkEstimation.optimization_strategy_from_toml(VgtkCore.toml_default(_ESTIMATION_DEFAULTS, table, key);
-                                                   class, section = "$table.$key")
+    VgtkEstimation.optimization_strategy_from_toml(class, VgtkCore.toml_default(_ESTIMATION_DEFAULTS, table, key); section = "$table.$key")
 
 # The default strategy of the rotation bundle (`ClassDefault()`): Estimation's pixel bundle's, [camera_poses_problem]
 # `optimization_strategy` (Triggs{Welsch} stating no efficiency constant: its width is Core's efficiency constant for a 2-D

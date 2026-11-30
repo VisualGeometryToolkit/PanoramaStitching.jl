@@ -99,7 +99,7 @@ end
     using VisualGeometryToolkitCore: solve, RefineProblem, LevenbergMarquardt, LmStops
     import TOML
     table = TOML.parsefile(VgtkEstimation.default_config_path())["camera_poses_problem"]["optimization_strategy"]
-    record = VgtkEstimation.optimization_strategy_from_toml(table; class = RotationBundleProblem)
+    record = VgtkEstimation.optimization_strategy_from_toml(RotationBundleProblem, table)
     @test PanoramaStitching._DEFAULT_BUNDLE_STRATEGY == record
     @test VgtkCore.default_optimization_strategy(RotationBundleProblem(CAM, [[1 => SVector(0.0, 0.0), 2 => SVector(0.0, 0.0)]])) == record
     @test VgtkCore.lo_width(PanoramaStitching._DEFAULT_BUNDLE_STRATEGY) === nothing   # no constant of its own: Core's at d = 2

@@ -527,7 +527,7 @@ end
         @test all(k -> haskey(reg, k), ("cycle_tol_deg", "orientation_tol_deg"))
         @test m.PAIR_SELECTIONS[reg["pairs"]] in (AllPairs, LagOverlap) && m.BUNDLE_REFINES[reg["bundle"]] === TrackCheck
         # the pairs' local optimization is an Estimation strategy table, read by Estimation's own loader
-        @test VgtkEstimation.optimization_strategy_from_toml(c["rotation_problem"]["ransac"]["local_optimization_strategy"]; class = VgtkEstimation.RotationProblem) isa
+        @test VgtkEstimation.optimization_strategy_from_toml(VgtkEstimation.RotationProblem, c["rotation_problem"]["ransac"]["local_optimization_strategy"]) isa
               VgtkCore.AbstractOptimizationStrategy
         v = c["vignetting"]; vs = c["vignetting_self_calibration"]
         @test refuse(v) === v && refuse(vs) === vs && G[vs["gain_correction"]] isa Any && (N[vs["observation_noise"]]; true)

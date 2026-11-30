@@ -20,6 +20,8 @@ solve-branch and release/0.2.0 worktrees until they are registered). PanoramaSti
 
 ### Breaking (retired names, each with its replacement)
 
+- Estimation's strategy reader takes the class first, `optimization_strategy_from_toml(RotationBundleProblem, table)`.
+
 - A configuration's class is named by its problem type (VisualGeometryToolkitEstimation 0.13, the owner's ruling of
   2026-11-30): the rotation bundle's default strategy is read for `RotationBundleProblem`; the example's strategies for
   `AbsoluteRotations`, `RotationBundleProblem` and `RotationProblem`. No value moves.

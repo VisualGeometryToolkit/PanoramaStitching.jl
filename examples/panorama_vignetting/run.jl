@@ -265,11 +265,8 @@ end
 # ----------------------------------------------------------------------------- registration (cached by its settings)
 
 # The averaging's and the bundle's strategies: their [registration] tables, read by Estimation's one strategy reader.
-averaging_strategy(cfg) = VgtkEstimation.optimization_strategy_from_toml(cfg["rotation_averaging"]["optimization_strategy"];
-                                                                        class = VgtkCore.AbsoluteRotations, section = "rotation_averaging.optimization_strategy")
-bundle_strategy(cfg) = VgtkEstimation.optimization_strategy_from_toml(cfg["rotation_bundle_problem"]["levenberg_marquardt"]["optimization_strategy"];
-                                                                     class = RotationBundleProblem,
-                                                                     section = "rotation_bundle_problem.levenberg_marquardt.optimization_strategy")
+averaging_strategy(cfg) = VgtkEstimation.optimization_strategy_from_toml(VgtkCore.AbsoluteRotations, cfg["rotation_averaging"]["optimization_strategy"]; section = "rotation_averaging.optimization_strategy")
+bundle_strategy(cfg) = VgtkEstimation.optimization_strategy_from_toml(RotationBundleProblem, cfg["rotation_bundle_problem"]["levenberg_marquardt"]["optimization_strategy"]; section = "rotation_bundle_problem.levenberg_marquardt.optimization_strategy")
 
 # The stages' records (the verified pairs, the registration): each an Eval `Product` of the set (`stage_product`), its record
 # `<name>.jld2` in its keyed directory, reused while its key — a SHA-256 of the record's format, the stage's settings, the ONNX
@@ -443,8 +440,7 @@ end
 # The pairs' RANSAC local optimization, `[registration] local_optimization_strategy`: an Estimation strategy table
 # (`{ type = "triggs", loss = "welsch", efficiency_constant = 2.5 }`, `{ type = "irls", loss = "tls" }`), read by Estimation's own
 # loader (an unknown type, loss or key refused).
-rotation_local_optimization(cfg) = VgtkEstimation.optimization_strategy_from_toml(cfg["rotation_problem"]["ransac"]["local_optimization_strategy"];
-                                                                                  class = VgtkEstimation.RotationProblem, section = "rotation_problem.ransac.local_optimization_strategy")
+rotation_local_optimization(cfg) = VgtkEstimation.optimization_strategy_from_toml(VgtkEstimation.RotationProblem, cfg["rotation_problem"]["ransac"]["local_optimization_strategy"]; section = "rotation_problem.ransac.local_optimization_strategy")
 # The pairs' RANSAC ([rotation_problem.ransac], [ransac]): the Student-t + uniform scorer at `outlier_halfwidth_px` (Jeffreys scale
 # and flat label priors), the local optimization above and the trial budget.
 pair_ransac(cfg) = VgtkEstimation.Ransac(; scoring = VgtkCore.StudentTUniformScoring(VgtkEstimation.RotationProblem,
