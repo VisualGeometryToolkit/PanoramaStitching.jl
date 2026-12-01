@@ -42,7 +42,7 @@ input_path(rel) = joinpath(VgtkEval.Experiments.data_root(), rel)
 # and earlier: every registration setting in [registration], the fit's in [vignetting]), read through the step below, so the code
 # reads the current tables only and a stored config keeps loading.
 const EXAMPLE_CONFIG_VERSIONS = VgtkCore.ConfigVersions("panorama_vignetting",
-    # version 1 → 2 (PanoramaStitching 0.12): the pairs' RANSAC, the lag pairs, the averaging, the bundle and the fit in their own
+    # version 1 → 2 (PanoramaStitching 0.11): the pairs' RANSAC, the lag pairs, the averaging, the bundle and the fit in their own
     # tables; the bundle (check_tracks) and the fit's solver by tag
     VgtkCore.ConfigMigration(; tables = ["name", "inputs", "compute", "decode", "registration", "domain", "vignetting", "seams", "render"],
         renames = ["registration.outlier_halfwidth_px" => "rotation_problem.ransac.outlier_halfwidth_px",

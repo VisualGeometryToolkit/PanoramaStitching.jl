@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.12.0
+## 0.11.0
 
 A breaking minor on VisualGeometryToolkitCore 0.14's estimation interface: every estimator is `solve(problem, algorithm)`
 (CommonSolve's verb, Core's front end). This package's estimators become problems and algorithm types; the stack's
@@ -147,7 +147,7 @@ solve-branch and release/0.2.0 worktrees until they are registered). PanoramaSti
   progress line prints NaN. `LevelBisection` stops with `(Failure, NonFinite)` when the slope is not finite at a
   midpoint (it slid the bracket to its upper end and reported Success).
 
-## 0.11.0
+### Also in 0.11.0 (prepared on VisualGeometryToolkitCore 0.13 as 0.11.0, never registered; released together with the above)
 
 A breaking minor: the vignetting models are VisualRadiometryToolkitCore's, and the panorama record (`vgio/panorama/v2.0`) is
 this package's. The radiometric types left VisualGeometryToolkitCore (0.12) for the Visual Radiometry Toolkit, and the
@@ -157,7 +157,7 @@ It is built on VisualGeometryToolkitCore 0.13 (`[compat]` `"0.13"`: the artifact
 dilogarithm, which this package never used, removed), VisualGeometryToolkitIO 0.11.2, VisualGeometryToolkitEstimation
 0.12.2, VisualGeometryToolkitFeatures 0.9.10 and VisualRadiometryToolkitCore/IO 0.1.1.
 
-### Breaking
+#### Breaking
 
 - **The vignetting models come from VisualRadiometryToolkitCore.** `fit_vignetting` takes and returns that package's
   `LogVignetting` (of a `RadialVignetting` or a `TensorProductVignetting`), and `render_panorama`, `sample_frames` and
@@ -170,7 +170,7 @@ dilogarithm, which this package never used, removed), VisualGeometryToolkitIO 0.
   → `load_panorama(path)` (VisualGeometryToolkitIO 0.11 refuses both by name); the `VgtkIO.with_caller(PanoramaStitching)`
   wrapper is no longer needed, `save_panorama` names this package in the file's `generator`.
 
-### Added
+#### Added
 
 - The panorama record, `vgio/panorama/v2.0` (src/panorama_record.jl): `PANORAMA_KIND` (a `VisualGeometryToolkitIO.KindSpec`)
   and `panorama_json_schema()`, both public. The record states only what is its own — which parts a panorama's results are,
@@ -183,7 +183,7 @@ dilogarithm, which this package never used, removed), VisualGeometryToolkitIO 0.
   `https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/schemas/vgio/panorama/v2.0.json`; a test holds the file to
   the generator's output.
 
-### Changed
+#### Changed
 
 - Dependencies: VisualGeometryToolkitIO, VisualRadiometryToolkitCore, VisualRadiometryToolkitIO and JSON join `[deps]`.
   The package's row of the stack's dependency allow-list is its own (configs/stack_dependencies.toml), handed to
