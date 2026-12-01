@@ -1,6 +1,7 @@
 # PanoramaStitching.jl
 
 [![CI](https://github.com/VisualGeometryToolkit/PanoramaStitching.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/VisualGeometryToolkit/PanoramaStitching.jl/actions/workflows/CI.yml)
+[![Docs: stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/stable/)
 [![Docs: dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/dev/)
 [![Coverage](https://codecov.io/gh/VisualGeometryToolkit/PanoramaStitching.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/VisualGeometryToolkit/PanoramaStitching.jl)
 
@@ -77,13 +78,13 @@ pano = render_panorama(camera, frames, reg.rotations, cyl; vignetting = (u, f) -
 size(pano.image)                                                 # (458, 1220, 3); NaN where no frame sees the pixel
 ```
 
-[Getting started](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/dev/guide/) continues from here.
+[Getting started](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/stable/guide/) continues from here.
 
 ## Documentation
 
-- [Getting started](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/dev/guide/): the registration,
+- [Getting started](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/stable/guide/): the registration,
   sampling the frames at directions, the panorama views and the vignetting fit, step by step.
-- [API reference](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/dev/api/).
+- [API reference](https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/stable/api/).
 
 The features come from VisualGeometryToolkitFeatures, the pairwise rotations and the rotation averaging from
 VisualGeometryToolkitEstimation, the cameras, panorama projections and warping from VisualGeometryToolkitCore, and the

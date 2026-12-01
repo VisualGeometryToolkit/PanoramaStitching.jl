@@ -8,7 +8,7 @@ authors:
   - family-names: Pritts
     given-names: James
 repository-code: "https://github.com/VisualGeometryToolkit/PanoramaStitching.jl"
-url: "https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/dev/"
+url: "https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/stable/"
 license: MIT
 keywords:
   - julia
