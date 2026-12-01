@@ -32,3 +32,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: julia --project=docs docs/make.jl
+      # A release's JSON Schemas at their `$id`s, gh-pages/schemas/<kind>/v<major>.<minor>.json
+      # (https://visualgeometrytoolkit.github.io/PanoramaStitching.jl/schemas/…): the release tag's
+      # docs/src/schemas/ added to the branch root, which deploydocs leaves alone. A published schema
+      # file never changes (a changed schema is a new version, a new file).
+      - name: Publish the release's JSON Schemas at their $ids
+        if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch -q origin gh-pages
+          git worktree add -q "$RUNNER_TEMP/gh-pages" FETCH_HEAD
+          mkdir -p "$RUNNER_TEMP/gh-pages/schemas"
+          cp -r docs/src/schemas/. "$RUNNER_TEMP/gh-pages/schemas/"
+          cd "$RUNNER_TEMP/gh-pages"
+          git add schemas
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -q -m "schemas/: the JSON Schemas of ${GITHUB_REF_NAME}"
+          for i in 1 2 3; do
+            git push -q origin HEAD:gh-pages && exit 0
+            sleep 15; git pull -q --rebase origin gh-pages
+          done
+          exit 1
