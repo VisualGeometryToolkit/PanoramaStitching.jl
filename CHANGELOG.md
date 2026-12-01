@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.1
+
+A patch: no source file under src/ changed and the package's API is 0.11.0's. The compat moves to VisualRadiometryToolkitCore
+0.3.0 and VisualRadiometryToolkitIO 0.1.3 (package and test environment; the example's VisualRadiometryToolkitCore too).
+VisualRadiometryToolkitCore 0.3.0 renames a radiometric camera's default spectral sensitivity, `NoSpectralSensitivity` →
+`BroadbandSensitivity`; PanoramaStitching names neither and builds no radiometric camera, so the compat is the only change it
+needs. NLLSsolver 6 is admitted beside 5.3.4 (`"5.3.4, 6"`, CompatHelper), and the example's environment takes
+PanoramaStitching `"0.11"` (CompatHelper).
+
 ## 0.11.0
 
 A breaking minor on VisualGeometryToolkitCore 0.14's estimation interface: every estimator is `solve(problem, algorithm)`
