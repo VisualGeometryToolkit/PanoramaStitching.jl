@@ -1,4 +1,14 @@
-docs-pass: 3ae2ca5
+docs-pass: 7833d2b
+landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
+
+# PanoramaStitching 0.11.0 (renumbered from 0.12.0; the never-registered 0.11.0 folded in) — at 7833d2b
+
+The pages and docstrings follow the port and the audits (the panorama record's camera body through IO's frame-leading
+`camera_json`/`camera_from_json`, the retired names each with its replacement); the CHANGELOG holds one 0.11.0 section.
+Gated green at 8242518 (b10 job 14118, its `docs`, `readme`, `naming` and `agent docs` items); 7833d2b changes the version
+line and the CHANGELOG only, and is re-gated with the merged release set.
+
+# (previous record) docs-pass: 3ae2ca5
 landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
 (0.11.0 release candidate: the port's pages — the guide's vignetting section, the panorama record's API and schema, README and install lines — were written and gated with the port, 1167 items and the docs build; this record names the release-candidate commit. A full julia-docs-pass is due before the General registration.)
 
