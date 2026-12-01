@@ -1,7 +1,7 @@
-docs-pass: 7833d2b
+docs-pass: 7403777
 landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
 
-# PanoramaStitching 0.11.0 (renumbered from 0.12.0; the never-registered 0.11.0 folded in) — at 7833d2b
+# PanoramaStitching 0.11.0 (renumbered from 0.12.0; the never-registered 0.11.0 folded in) — at 7403777 (the [sources] removed and the floors raised since 7833d2b: Project.toml and the CHANGELOG's solve-branch note only)
 
 The pages and docstrings follow the port and the audits (the panorama record's camera body through IO's frame-leading
 `camera_json`/`camera_from_json`, the retired names each with its replacement); the CHANGELOG holds one 0.11.0 section.
