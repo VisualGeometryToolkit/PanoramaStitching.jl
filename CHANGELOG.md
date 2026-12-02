@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.2
+
+A patch: no source file under src/ changed and the package's API is 0.11.1's. The compat moves to
+VisualRadiometryToolkitIO 0.2.0 (package and test environment; the example names no VisualRadiometryToolkitIO).
+VisualRadiometryToolkitIO 0.2.0 adds the radiometric camera's export (`vrtk/radiometric_camera/v1.0`) and a Mitsuba 3
+sensor; the vignetting body the panorama record refers to (`VIGNETTING_BODY`) is unchanged, so the records this package
+writes and reads are 0.11.1's. With it PanoramaStitching resolves beside RadiometricCamera 0.6, which requires
+VisualRadiometryToolkitIO 0.2.
+
 ## 0.11.1
 
 A patch: no source file under src/ changed and the package's API is 0.11.0's. The compat moves to VisualRadiometryToolkitCore

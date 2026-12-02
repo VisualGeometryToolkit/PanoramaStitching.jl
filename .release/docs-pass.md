@@ -1,4 +1,18 @@
-docs-pass: 7403777
+docs-pass: d271548 + this commit (the 0.11.2 patch)
+landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
+
+# PanoramaStitching 0.11.2 (a compat patch: VisualRadiometryToolkitIO 0.2.0)
+
+[x] API diff since 0.11.1 (git diff 948fec8 -- src): none; no public name added, removed or re-signatured.
+[x] Docstrings and guides: the panorama record's vignetting is VisualRadiometryToolkitIO's vignetting body
+    (src/panorama_record.jl, docs/src/guide.md, README.md), unchanged in IO 0.2.0; no page names an IO version.
+[x] README and landing: the README/index changes since 7403777 (e1ba920 the bundle rms bound, ef30b59 the stable docs
+    links) are current; the install lines name no version.
+[x] CHANGELOG: the 0.11.2 section.
+[x] Gate (vcai Slurm, from General alone): the suite (its `docs`, `readme`, `naming`, `agent docs` items), argorder_check
+    with no allow-list, the docs build, and RC 0.6.0's experiments suite with this commit dev'd in.
+
+# (previous record) docs-pass: 7403777
 landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
 
 # PanoramaStitching 0.11.0 (renumbered from 0.12.0; the never-registered 0.11.0 folded in) — at 7403777 (the [sources] removed and the floors raised since 7833d2b: Project.toml and the CHANGELOG's solve-branch note only)
