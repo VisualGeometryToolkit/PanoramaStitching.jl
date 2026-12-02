@@ -25,7 +25,7 @@ VisualRadiometryToolkitCore = "544ea8c7-2427-4873-ab3e-33acc9dfb29a"
 path = "../.."
 
 [compat]
-CUDA = "5"
+CUDA = "5, 6"
 CUDA_Runtime_jll = "0.21 - 0.26"
 CUDNN_jll = "9.20 - 9"
 GLMakie = "0.13"
