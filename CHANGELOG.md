@@ -9,6 +9,11 @@ sensor; the vignetting body the panorama record refers to (`VIGNETTING_BODY`) is
 writes and reads are 0.11.1's. With it PanoramaStitching resolves beside RadiometricCamera 0.6, which requires
 VisualRadiometryToolkitIO 0.2.
 
+It is also on VisualGeometryToolkitCore 0.14.1 and VisualGeometryToolkitIO 0.12.1 (`[compat]` floors `"0.14.1"` /
+`"0.12.1"` in the package, test, docs and example environments). The panorama record's refusal test writes its malformed
+records with IO's `edited_copy(f, record, dst)` (a parsed record, edited and written unchecked), where it held a copy of
+that helper (`bad`). No record and no number changes.
+
 ## 0.11.1
 
 A patch: no source file under src/ changed and the package's API is 0.11.0's. The compat moves to VisualRadiometryToolkitCore

@@ -117,7 +117,7 @@ end
         isfile(p) && rm(p)
         save_panorama(p, cam, rots, v, [1.0 1.0 1.0; 1.1 1.0 0.9])
         good = JSON.parsefile(p)
-        bad(f) = (d = deepcopy(good); f(d); q = joinpath(dir, "bad.json"); write(q, JSON.json(d)); q)
+        bad(f) = VgtkIO.edited_copy(f, good, joinpath(dir, "bad.json"))   # a malformed copy (its envelope too), unchecked
         for f in (d -> (d["rotations"]["frames"][2]["pose"]["translation"] = [0.0, 1.0, 0.0]),   # a translation
                   d -> pop!(d["gains"]),                                                          # a frame with no gains
                   d -> (d["gains"][2]["frame_index"] = 1),                                                  # a frame index twice
