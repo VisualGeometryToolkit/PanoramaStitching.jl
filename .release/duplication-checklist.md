@@ -155,3 +155,10 @@ this release (its open items: none). `check_duplication` runs in the suite.
 A compat-only patch: no source, test or paper code is added, so nothing new can duplicate the stack.
 
 - [x] 0.6.3: no new duplicate (the diff since the registered release adds no code; `check_duplication(PanoramaStitching)` re-runs in the fresh-clone gate of this commit)
+
+---
+
+# PanoramaStitching 0.11.2: the malformed-record test helper is VisualGeometryToolkitIO's (owner decision 2026-12-02)
+
+- [x] test/panorama_record_tests.jl `bad` (a parsed record deep-copied, edited, written as JSON: the body IO's own tests
+  copied five times) → VisualGeometryToolkitIO 0.12.1's `edited_copy(f, record, dst)` (506a171); no DUPLICATION.toml entry

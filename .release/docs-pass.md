@@ -1,4 +1,15 @@
-docs-pass: d271548 + this commit (the 0.11.2 patch)
+docs-pass: 506a171
+landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
+
+# PanoramaStitching 0.11.2, rebased on VisualGeometryToolkitCore 0.14.1 / VisualGeometryToolkitIO 0.12.1 — at 506a171
+
+[x] API diff since ac4d4df (git diff ac4d4df 506a171 -- src docs README.md): none; src/ and the pages are unchanged.
+[x] The test's malformed-record helper is IO's edited_copy (test/panorama_record_tests.jl); no page names the old helper.
+[x] CHANGELOG: the 0.11.2 section names the Core 0.14.1 / IO 0.12.1 floors and the helper.
+[x] Gate (vcai Slurm): the suite, argorder_check with no allow-list, the docs build, upstream duplication, the floor check,
+    against Core 0.14.1 / IO 0.12.1 from a gate-local registry (see the release report).
+
+# (previous record) docs-pass: d271548 + this commit (the 0.11.2 patch)
 landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
 
 # PanoramaStitching 0.11.2 (a compat patch: VisualRadiometryToolkitIO 0.2.0)
