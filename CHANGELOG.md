@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.3
+
+- **Julia 1.13.4 or newer** (`julia = "1.13.4"`, was `"1.13"`), the stack's one Julia floor. On Julia 1.13.0 (macOS,
+  Apple silicon) NLLSsolver 5.3.4's `updatesymA!` raises an `ArgumentError` from `Base.unaliascopy` of a
+  `StaticArrays.SizedArray` under VisualGeometryToolkitCore's Levenberg–Marquardt route; on the same runners Julia
+  1.13.4 runs it without error (RadiometricCamera 0.6.2, General #178313's review). The test, docs and
+  examples/panorama_vignetting environments carry the same floor. No API change, no record change.
+- Also in this release, the CompatHelper widenings merged since 0.11.2: KernelAbstractions `"0.9.34, 0.10"` (package);
+  JET `"0.12, 0.13"` and NLLSsolver `"5.3.4, 6"` (test); CUDA `"5, 6"` and new StaticArrays `"1"` and TOML `"1"` entries
+  (examples/panorama_vignetting).
+
 ## 0.11.2
 
 A patch: no source file under src/ changed and the package's API is 0.11.1's. The compat moves to

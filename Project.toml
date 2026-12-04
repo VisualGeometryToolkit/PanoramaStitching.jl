@@ -1,6 +1,6 @@
 name = "PanoramaStitching"
 uuid = "5b03ddb8-fc94-4165-83c9-5c94f3367646"
-version = "0.11.2"
+version = "0.11.3"
 authors = ["James Pritts <jbpritts@gmail.com>"]
 
 [workspace]
@@ -53,4 +53,4 @@ VisualGeometryToolkitFeatures = "0.10.0"
 VisualGeometryToolkitIO = "0.12.1"
 VisualRadiometryToolkitCore = "0.3.0"
 VisualRadiometryToolkitIO = "0.2.0"
-julia = "1.13"
+julia = "1.13.4"
