@@ -1,3 +1,15 @@
+docs-pass: 4f3a678
+landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
+
+# PanoramaStitching 0.11.3, the Julia 1.13.4 floor — at 4f3a678
+
+- API diff since 0.11.2: none (no file under src/ changed). The CompatHelper widenings merged since 0.11.2 ride along and
+  are named in the CHANGELOG.
+- Every statement of the required Julia version says 1.13.4: README.md and docs/src/index.md.
+- Docs build: green in the fresh-clone gate on Julia 1.13.4 (vcai job 17496).
+
+---
+
 docs-pass: 506a171
 landing: none (the docs site is the Docs workflow's build of docs/src; no separate site repository)
 
